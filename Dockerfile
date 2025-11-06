@@ -1,7 +1,6 @@
 FROM golang:1.25-trixie AS build
 ENV DEBIAN_FRONTEND=noninteractive
 ENV CGO_ENABLED=0
-RUN apt-get update && apt-get install -y gcc git make
 RUN mkdir -p /build
 WORKDIR /build
 COPY . .
