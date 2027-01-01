@@ -2,12 +2,11 @@ package main
 
 import (
 	"flag"
-	"log"
+	"log/slog"
 	"os"
 	"strconv"
 
 	"github.com/ripta/recurse-world/pkg/server"
-	"go.uber.org/zap"
 )
 
 var (
@@ -24,12 +23,7 @@ func main() {
 }
 
 func run() {
-	logger, err := zap.NewProduction()
-	if err != nil {
-		log.Printf("cannot initialize zap logger: %v\n", err)
-		return
-	}
-	defer logger.Sync()
+	logger := slog.New(slog.NewTextHandler(os.Stdout, nil))
 
 	if *serverName == "" {
 		*serverName, _ = os.Hostname()
@@ -43,6 +37,6 @@ func run() {
 		WithTime:     *withTime,
 	}
 	if err := s.Serve(":" + strconv.Itoa(*port)); err != nil {
-		logger.Error("server ended", zap.Error(err))
+		logger.Error("server ended", "error", err)
 	}
 }
